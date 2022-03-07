@@ -6,7 +6,7 @@ OpenSwathWorkflow is an executable that is most commonly used to run OpenSwath: 
 
 # Algorithm
 
-The executable uses the OpenSwathWorkflow Algorithm to perform its job: https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html
+The executable uses the OpenSwathWorkflow Algorithm to perform its job: [here](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html)
 
 The overall execution flow in this class is as follows (see performExtraction() function)
 
@@ -27,5 +27,6 @@ The overall execution flow in this class is as follows (see performExtraction() 
 ## Transition selection
 done in OpenSwathHelper::selectSwathTransitions() but with special functions for PASEF and PRM
 ## Chromatogram extraction 
+See [ChromatogramExtractor](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1ChromatogramExtractor.html), uses a set of coordinates to extract either MS1 or MS2 chromatograms around a m/z coordinate within a window. For ion mobility, also considers an ion mobility window, the chromatograms are therefore for an ion mobility slice.
 ## Peak group identification
 ## Peak group scoring
