@@ -20,6 +20,9 @@ Data structure to hold one SWATH map with information about upper / lower isolat
 - [TargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1TargetedExperiment.html): An abstraction of a TraML file to hold proteins, peptides and transitions, relatively heavy in memory. Used to store an assay library.
 - [LightTargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenSwath_1_1LightTargetedExperiment.html) A light-weight version of TargetedExperiment used throughout OpenSwath (it uses less memory than TargetedExperiment).
 
+## Scores
+Scores are stored in [OpenSwath__Scores](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenMS_1_1OpenSwath__Scores.html) 
+
 # OpenSwathCalibrationWorkflow Algorithm
 
 This uses a set of designated peptides (formerly called "iRT peptides") to calibrate the library data against the current DIA run with drift time, RT and m/z. The idea is to establish a mapping between the library values of these coordinates and the recorded values in the current run and compute a transformation function to map between the two. While [OpenSwathCalibrationWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html) prepares the data and performs a crude peak picking of the most likely peak position, the calibration is done with the [SwathMapMassCorrection algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html).
@@ -55,5 +58,10 @@ Segmentation happens by first doing peak picking on individual chromatograms (sm
 ### Quantification
 The [PeakIntegrator](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakIntegrator.html) performs quantification, background subtraction etc. after peak boundaries are found
 ## Peak group scoring
-After peak boundary detection, a peak is scored with (scorePeakgroups())[https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureFinderScoring.html#aaec8671f2bd6828b3deceb16e57fc441] which uses
+After peak boundary detection, a peak is scored with [scorePeakgroups()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureFinderScoring.html#aaec8671f2bd6828b3deceb16e57fc441) which uses
 - [OpenSwathScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathScoring.html)
+  - Scoring
+  - MRMScoring
+  - DIAScoring for DIA / SWATH type of scoring
+  - SONARScoring
+  - IonMobilityScoring
