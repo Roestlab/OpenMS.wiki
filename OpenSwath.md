@@ -65,3 +65,7 @@ After peak boundary detection, a peak is scored with [scorePeakgroups()](https:/
   - [DIAScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1DIAScoring.html) for DIA / SWATH type of scoring
   - [SONARScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SONARScoring.html)
   - [IonMobilityScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1IonMobilityScoring.html)
+
+# Contribute
+
+Please contribute to the documentation effort on this page and on [this branch](https://github.com/Roestlab/OpenMS/tree/feature/openswath_docu).
