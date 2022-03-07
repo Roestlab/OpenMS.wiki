@@ -1,0 +1,1 @@
+This page is intended to document how OpenSwath works on a technical level
