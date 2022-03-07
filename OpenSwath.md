@@ -14,6 +14,7 @@ It performs
 ## Raw data
 - [SwathMap](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenSwath_1_1SwathMap.html) 
 Data structure to hold one SWATH map with information about upper / lower isolation window and whether the map is MS1 or MS2.
+- [IMSDataConsumer](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1Interfaces_1_1IMSDataConsumer.html): Data structure to store output chromatograms to (will be written on the fly). Can be mzML, sqMass (SQLite) or cached MS data.
 
 ## Assay Library
 - [TargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1TargetedExperiment.html): An abstraction of a TraML file to hold proteins, peptides and transitions, relatively heavy in memory. Used to store an assay library
