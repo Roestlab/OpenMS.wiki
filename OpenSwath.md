@@ -55,4 +55,5 @@ Segmentation happens by first doing peak picking on individual chromatograms (sm
 ### Quantification
 The [PeakIntegrator](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakIntegrator.html) performs quantification, background subtraction etc. after peak boundaries are found
 ## Peak group scoring
-
+After peak boundary detection, a peak is scored with (scorePeakgroups())[https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureFinderScoring.html#aaec8671f2bd6828b3deceb16e57fc441] which uses
+- [OpenSwathScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathScoring.html)
