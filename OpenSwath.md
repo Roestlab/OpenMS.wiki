@@ -30,3 +30,5 @@ done in OpenSwathHelper::selectSwathTransitions() but with special functions for
 See [ChromatogramExtractor](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1ChromatogramExtractor.html), uses a set of coordinates to extract either MS1 or MS2 chromatograms around a m/z coordinate within a window. For ion mobility, also considers an ion mobility window, the chromatograms are therefore for an ion mobility slice.
 ## Peak group identification
 ## Peak group scoring
+## Quantification
+
