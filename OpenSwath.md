@@ -50,7 +50,7 @@ done in OpenSwathHelper::selectSwathTransitions() but with special functions for
 See [ChromatogramExtractor](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1ChromatogramExtractor.html), uses a set of coordinates to extract either MS1 or MS2 chromatograms around a m/z coordinate within a window. For ion mobility, also considers an ion mobility window, the chromatograms are therefore for an ion mobility slice.
 ## Peak group identification
 Peak picking (peak group border selection and quantification) is done with [MRMTransitionGroupPicker](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html)
-### Segmentation 
+### Peak boundary detection 
 Segmentation happens by first doing peak picking on individual chromatograms (smoothing + peak picking) and then integrating these peaks across all chromatograms. This is done in [createMRMFeature()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab75e2224efb77809a761cae2a3b5c011)
 ### Quantification
 The [PeakIntegrator](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakIntegrator.html) performs quantification, background subtraction etc. after peak boundaries are found
