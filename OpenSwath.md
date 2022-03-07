@@ -11,11 +11,11 @@ It performs
 
 # OpenSwathCalibrationWorkflow Algorithm
 
-This uses a set of designated peptides (formerly called "iRT peptides") to calibrate the data against the library against drift time, RT and m/z. While [OpenSwathCalibrationWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html) prepares the data and performs a crude peak picking of the most likely peak position, the calibration is done with the [SwathMapMassCorrection algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html).
+This uses a set of designated peptides (formerly called "iRT peptides") to calibrate the library data against the current DIA run with drift time, RT and m/z. The idea is to establish a mapping between the library values of these coordinates and the recorded values in the current run and compute a transformation function to map between the two. While [OpenSwathCalibrationWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html) prepares the data and performs a crude peak picking of the most likely peak position, the calibration is done with the [SwathMapMassCorrection algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html).
  
 # OpenSwathWorkflow Algorithm
 
-The executable uses the OpenSwathWorkflow Algorithm to perform its job: [here](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html)
+The actual work of scoring is performed using the [OpenSwathWorkflow Algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html) *after* the library is calibrated to the DIA run. 
 
 The overall execution flow in this class is as follows (see performExtraction() function)
 
