@@ -20,7 +20,7 @@ The overall execution flow in this class is as follows (see performExtraction() 
       - Prepare transition extraction (see prepareExtractionCoordinates_())
       - Extract transitions using ChromatogramExtractor::extractChromatograms()
       - Convert data to OpenMS format using ChromatogramExtractor::return_chromatogram()
-    - Score extracted transitions (see scoreAllChromatograms_())
+    - Score extracted transitions (see [scoreAllChromatograms_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html#ad48238feb57bde92d9884ba148bb18c4))
     - Write scored chromatograms and peak groups to disk (see writeOutFeaturesAndChroms_())
 
 
