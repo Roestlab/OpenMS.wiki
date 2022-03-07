@@ -22,3 +22,10 @@ The overall execution flow in this class is as follows (see performExtraction() 
       - Convert data to OpenMS format using ChromatogramExtractor::return_chromatogram()
     - Score extracted transitions (see scoreAllChromatograms_())
     - Write scored chromatograms and peak groups to disk (see writeOutFeaturesAndChroms_())
+
+
+## Transition selection
+done in OpenSwathHelper::selectSwathTransitions() but with special functions for PASEF and PRM
+## Chromatogram extraction 
+## Peak group identification
+## Peak group scoring
