@@ -7,3 +7,18 @@ OpenSwathWorkflow is an executable that is most commonly used to run OpenSwath: 
 # Algorithm
 
 The executable uses the OpenSwathWorkflow Algorithm to perform its job: https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html
+
+The overall execution flow in this class is as follows (see performExtraction() function)
+
+- Obtain precursor ion chromatograms (if enabled) through MS1Extraction_()
+- Perform scoring of precursor ion chromatograms if no MS2 is given
+- Iterate through each SWATH-MS window:
+  - Select which transitions to extract (proceed in batches) using OpenSwathHelper::selectSwathTransitions()
+  - Iterate through each batch of transitions:
+    - Extract current batch of transitions from current SWATH window:
+      - Select transitions for current batch (see selectCompoundsForBatch_())
+      - Prepare transition extraction (see prepareExtractionCoordinates_())
+      - Extract transitions using ChromatogramExtractor::extractChromatograms()
+      - Convert data to OpenMS format using ChromatogramExtractor::return_chromatogram()
+    - Score extracted transitions (see scoreAllChromatograms_())
+    - Write scored chromatograms and peak groups to disk (see writeOutFeaturesAndChroms_())
