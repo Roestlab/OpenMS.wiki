@@ -7,9 +7,9 @@ OpenSwathWorkflow is an executable that is most commonly used to run OpenSwath: 
 It performs
 
 - iRT / drift time alignment using [OpenSwathCalibrationWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html) and the [SwathMapMassCorrection algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html)
-- peak group extraction and scoring using [OpenSwathWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html)
+- peak group extraction and scoring using [OpenSwathWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html), see below
 
-# Algorithm
+# OpenSwathWorkflow Algorithm
 
 The executable uses the OpenSwathWorkflow Algorithm to perform its job: [here](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html)
 
