@@ -51,8 +51,8 @@ See [ChromatogramExtractor](https://abibuilder.informatik.uni-tuebingen.de/archi
 ## Peak group identification
 Peak picking (peak group border selection and quantification) is done with [MRMTransitionGroupPicker](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html)
 ### Segmentation 
+Segmentation happens by first doing peak picking on individual chromatograms (smoothing + peak picking) and then integrating these peaks across all chromatograms. This is done in [createMRMFeature()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab75e2224efb77809a761cae2a3b5c011)
 ### Quantification
 The [PeakIntegrator](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakIntegrator.html) performs quantification, background subtraction etc. after peak boundaries are found
 ## Peak group scoring
-
 
