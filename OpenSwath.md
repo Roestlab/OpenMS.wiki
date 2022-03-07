@@ -9,6 +9,16 @@ It performs
 - iRT / drift time alignment using [OpenSwathCalibrationWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html) and the [SwathMapMassCorrection algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html)
 - peak group extraction and scoring using [OpenSwathWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html), see below
 
+# Data Structures
+
+## Raw data
+- [SwathMap](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenSwath_1_1SwathMap.html) 
+Data structure to hold one SWATH map with information about upper / lower isolation window and whether the map is MS1 or MS2.
+
+## Assay Library
+- [TargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1TargetedExperiment.html): An abstraction of a TraML file to hold proteins, peptides and transitions, relatively heavy in memory. Used to store an assay library
+- [LightTargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenSwath_1_1LightTargetedExperiment.html) A light-weight version of TargetedExperiment used throughout OpenSwath
+
 # OpenSwathCalibrationWorkflow Algorithm
 
 This uses a set of designated peptides (formerly called "iRT peptides") to calibrate the library data against the current DIA run with drift time, RT and m/z. The idea is to establish a mapping between the library values of these coordinates and the recorded values in the current run and compute a transformation function to map between the two. While [OpenSwathCalibrationWorkflow](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html) prepares the data and performs a crude peak picking of the most likely peak position, the calibration is done with the [SwathMapMassCorrection algorithm](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html).
