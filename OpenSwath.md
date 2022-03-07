@@ -61,7 +61,7 @@ The [PeakIntegrator](https://abibuilder.informatik.uni-tuebingen.de/archive/open
 After peak boundary detection, a peak is scored with [scorePeakgroups()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureFinderScoring.html#aaec8671f2bd6828b3deceb16e57fc441) which uses
 - [OpenSwathScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathScoring.html)
   - Scoring
-  - MRMScoring
-  - DIAScoring for DIA / SWATH type of scoring
-  - SONARScoring
-  - IonMobilityScoring
+  - [MRMScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html)
+  - [DIAScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1DIAScoring.html) for DIA / SWATH type of scoring
+  - [SONARScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SONARScoring.html)
+  - [IonMobilityScoring](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1IonMobilityScoring.html)
