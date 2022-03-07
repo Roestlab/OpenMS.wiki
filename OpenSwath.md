@@ -52,6 +52,7 @@ See [ChromatogramExtractor](https://abibuilder.informatik.uni-tuebingen.de/archi
 Peak picking (peak group border selection and quantification) is done with [MRMTransitionGroupPicker](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html)
 ### Segmentation 
 ### Quantification
+The [PeakIntegrator](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakIntegrator.html) performs quantification, background subtraction etc. after peak boundaries are found
 ## Peak group scoring
 
 
