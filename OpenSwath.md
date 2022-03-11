@@ -15,10 +15,15 @@ It performs
 - [SwathMap](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenSwath_1_1SwathMap.html) 
 Data structure to hold one SWATH map with information about upper / lower isolation window and whether the map is MS1 or MS2.
 - [IMSDataConsumer](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1Interfaces_1_1IMSDataConsumer.html): Data structure to store output chromatograms to (will be written on the fly). Can be mzML, sqMass (SQLite) or cached MS data.
+- [MRMTransitionGroup](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroup.html#details): Group of transitions in a target proteomics experiment. Stores the transitions and their corresponding chromatogram. 
 
 ## Assay Library
 - [TargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1TargetedExperiment.html): An abstraction of a TraML file to hold proteins, peptides and transitions, relatively heavy in memory. Used to store an assay library.
 - [LightTargetedExperiment](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenSwath_1_1LightTargetedExperiment.html) A light-weight version of TargetedExperiment used throughout OpenSwath (it uses less memory than TargetedExperiment).
+
+## Processed Data
+- [Feature](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/release/2.6.0/html/classOpenMS_1_1Feature.html#details): A 2D singal from a single analyte. Properties contained here include m/z, intensity, RT. Contains convex hull representing the feature.  Intensity is proportional to total ion count. 
+- [MRMFeature](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeature.html#details): Container for storing a peak group. Made up of a features (fragment features and precursor feature) and scores for the peak group.
 
 ## Scores
 Scores are stored in [OpenSwath__Scores](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/structOpenMS_1_1OpenSwath__Scores.html) 
