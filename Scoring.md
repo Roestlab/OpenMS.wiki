@@ -279,10 +279,57 @@ These scores use information on the precursor mobilogram. They are found in the 
 
 The following two scores are contrast the precursor mobilogram with the transition mobilograms. (See ion mobilogram correlation and shape scores for descripiton on how mobilogram is fetched).  Coelution and shape scores are computed for MS1 precursor against transitions (I don't think isotopes are included yet). ([initializeXCorrPrecursorContrastMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a8387bd61c9785ee16a332ea50db6a473))
 1. `VAR_IM_XCORR_SHAPE_CONTRAST` = Mean of all entries in cross correlation matrix [calcXcorrPrecursorContrastShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)
-2. `VAR_IM_XCORR_COELUTION` (FeatureMS1 Table) = Mean(all delays in cross correlation matrix) + stddev(all delays in cross correlation matrix)[calcXcorrPrecursorContrastCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)
+2. `VAR_IM_XCORR_COELUTION` = Mean(all delays in cross correlation matrix) + stddev(all delays in cross correlation matrix)[calcXcorrPrecursorContrastCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)
 
 
 ## **Unique Ion Signature Scores**
 - These scores are primarily used for identifying post translational modifications?
-- They are computed by the driver function [scoreIdentification](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureFinderScoring.html#a09c3d81f9bc924dd0ae6135cee8d136a) and [calculateChromatographicIdScores()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathScoring.html#a807cc31971bd551e96cfe14bf1344d16) 
-- TODO: DESCRIPTION ON SCORES
+- They are computed by the driver function [scoreIdentification](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureFinderScoring.html#a09c3d81f9bc924dd0ae6135cee8d136a).
+
+### **Chromatographic Scores**
+These scores are computed using the driver function [calculateChromatographicIdScores()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathScoring.html#a807cc31971bd551e96cfe14bf1344d16).
+
+#### **Shape and Correlation Scores**
+These scores contrast the "identifying" vs "detecting" transitions. The cross correlation matrix is initialized using [initializeXCorrContrastMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a6cdd420b1df2750e792a44dd45dec8eb). 
+
+`VAR_UIS_XCORR_SHAPE??` = Mean of all entries in cross correlation matrix [calcSeparateXcorrContrastShapeScore()
+](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a80e8bd94c4d2dfacff9fe1921f1f85b0)
+
+`VAR_UIS_XCORR_CORRELATION??` =  Mean(all delays in cross correlation matrix) + stddev(all delays in cross correlation matrix) [calcSeparateXcorrContrastCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a5757c61215cbb245bb2381c7eb6e15a5)
+
+#### **Signal-To-Noise Score**
+`VAR_UIS_SN` = [calcSeparateSNScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a46eb3b7067b46f763c24c8b249463108)
+
+
+#### **MI Score**
+The MI matrix is initialized with score is initialized with [initializeMIContrastMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7ccaf23211518ca3e0b1c954835556d4)
+
+`VAR_UIS_MI` = [calcSeparateMIContrastScore()
+](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a407fe23719e502f550050f4233799e16)
+
+### **Single Spectrum Scores**
+These scores are computed with the driver function [calculateDIAIdScores()
+](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathScoring.html#ad45525b8c2dc29d896c87baa3976d809) only on the identification transitions. Scores computed are similar to in the main single spectrum scores section.
+
+
+
+
+
+
+
+
+
+asdfasdf
+
+
+
+asfs
+
+
+a
+
+
+
+
+
+
