@@ -245,9 +245,12 @@ To compute this score:
 
 #### Ion Mobilogram Correlation and Shape Scores
 These scores are based on the cross correlation of the ion mobilograms for the different transtions. It is computed in a similar manner to the retention time shape and coelution scores.
+
+First we have to fetch the IM intensity array.
 1. For each transtion, fetch the intensity weighted mobilogram ([integrateDriftSpectrum()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenMS_1_1DIAHelpers.html#aefaf47302f654f6be343a93214dc7d49)). This is an array of intensity across IM for each transition.
-2. Compute the grid on which IM values should lie ([computeGrid()](??))
-3. Align ion mobilogram to the computed grid ([AlignToGrid()](??))
+3. Compute the grid on which IM values lie ([computeGrid()](??)) and align ion mobilogram to the computed grid ([AlignToGrid()](??))
+    - This step ensures that if one of the ion mobility scans is "blank" a zero value is added. Thus, after alignment all transitions intensity arrays are the same size. 
+    - E.g. (IM, Intensity array): [(0.6, 1), (0.61,5), (0.63, 1)] --> [(0.6,1), (0.61,5), (0.62,0), (0.63,1)]
 4. Compute the cross correlation matrix between all transitions ([initializeXCorrMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ac15ddf5fe2ac1bc59405e4167b675472)
     - *Note: This is a different function signature from retention time cross correlation matrix however still computes the cross correlation in similar manner*
     
