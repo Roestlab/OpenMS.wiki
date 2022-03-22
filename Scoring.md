@@ -173,7 +173,7 @@ For the equations above:
 - `B` is an array of transition library intensities, an element of this array is <code>b<sub>i</sub></code>
 - `X` is an array of experimental transition intensities, an element of this array is <code>x<sub>i</sub><code>
 - `N` is the length of `L` and `E`
-- `\mu` is the mean of the array
+- `μ` is the mean of the array
 
 ### Retention Time Based Scores (`-use_rt_score`)
 - `RT_SCORE`= This score computes the absolute difference between the normalized experimental retention time and the library retention time ([calcRTScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#aea1fac4fd4e54dcc17bc7571556005c6)).
