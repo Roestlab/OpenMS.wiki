@@ -87,7 +87,7 @@ These scores are based on taking the mutual information score between pairs of t
     1. E.g. continuing example above `{O:1, 1:2, 2:0, 3:1}`, each of these entries is a "state"
 1. Take the mean of equation below for all states
 
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}log(\frac{\#JointStates\ \#SecondStates}{\#FirstStates})}}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}log(\frac{\numJointStates}{numFirstStates*numSecondStates})}" width="400" height="100">
 
 4. Add `log(length_array)` and divide by `log(2)`
 
@@ -134,37 +134,40 @@ These scores compare the intensity of the library transitions with the experimen
 [manhattanScoring()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath.html#a98920f3dc70b731b6b95d0abd070c34a)
 takes the manhattan distance between the library transition vector and the experimental transition vector. Both vectors are square-rooted and normalized before the distance is taken. This score can be described as the following equation:
 
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}\sum_{i=0}^{i=N}\left|\frac{\sqrt{b_i}}{\sum_{j=0}^{j=N}\sqrt{b_j}} - \frac{\sqrt{x_i}}{\sum_{k=0}^{k=N}\sqrt{x_k}}\right|}}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}\sum_{i=0}^{i=N}\left|\frac{\sqrt{b_i}}{\sum_{j=0}^{j=N}\sqrt{b_j}} - \frac{\sqrt{x_i}}{\sum_{k=0}^{k=N}\sqrt{x_k}}\right|}">
 
 ##### 2. `VAR_LIBRARY_DOTPROD` 
 [dotprodScoring()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath.html#a479125b149c88231a4e3a97d6a8c0576)
 takes the dot product between the library transition vector and the experimental transition vector. Both vectors are square-rooted and eucledian normalized before dotproduct is taken. This score can be described as the following equation:
 
-<img src="https://render.githubusercontent.com/render/math?math={\color{magenta}\frac{\sqrt{B}}{\sqrt{\prod_{i=0}^{i=N}\sqrt{b_i}}} \cdot \frac{\sqrt X} {\sqrt{\prod_{j=0}^{j=N}\sqrt{X_j}}}" width="200" height="100">
+
+<img src="https://render.githubusercontent.com/render/math?math={\color{magenta}\frac{\sqrt{B}}{\sqrt{\prod_{i=0}^{i=N}\sqrt{b_i}}} \cdot \frac{\sqrt X} {\sqrt{\prod_{j=0}^{j=N}\sqrt{X_j}}}}" width="200" height="100">
+
 
 ##### 3. `VAR_LIBRARY_SANGLE` 
 [SpectralAngle()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#ab45dd49e3944deaeb33eeb6573d34b53)
 takes the Acosine of the normalized dot product between the library and experimental intensity vectors. This score can be described as:
 
-<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}{\sum_{i=0}^{i=N}b_i x_i}{\sqrt{\sum_{j=0}^{j=N}(b_i b_i)\sum_{k=0}^{k=N}(x_i x_i)}}}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\color{magenta}\frac{\sum_{i=0}^{i=N}b_i x_i}{\sqrt{\sum_{j=0}^{j=N}(b_i b_i)\sum_{k=0}^{k=N}(x_i x_i)}}}" width="200" height="100">
 
 ##### 4. `VAR_LIBRARY_RMSD` 
 [NormalizedManhattanDist()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#a8fc575469b797b4344f1bef4b05fabb9)
 takes the normalized manhattan distance between the library and experimental intensity vectors. This score can be described by the following equation:
 
-<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}\sqrt{\frac{1}{N}\sum{i=0}{i=N}\left|\frac{x_i}{\mu_x} - \frac{b_i}{\mu_l}\right|}}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\color{magenta}\sqrt{\frac{1}{N}\sum_{i=0}^{i=N}\left|\frac{x_i}{\mu_x} - \frac{b_i}{\mu_l}\right|}}" width="200" height="100">
+
 
 ##### 5. `VAR_LIBRARY_ROOTMEANSQUARE` 
 [RootMeanSquareDeviation()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#a697d82073ca5cd299737fc6559528901)
 This score take the RMSD between the library and experimental intensity vectors. Can be described as:
 
-<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}\sqrt{\frac{\sum_{i=0}^{i=N}(x_i b_i)^2}{N}}}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\color{magenta}\sqrt{\frac{\sum_{i=0}^{i=N}(x_i b_i)^2}{N}}}" width="200" height="100">
 
 ##### 6. `VAR_LIBRARY_CORR` 
 [cor_pearson()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath.html#ae9723e227cff096670229c72f6a2865e)
 takes the pearson correlation between the library and experimental intensity vectors. Can be described as:
 
-<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}\frac{\sum_{i=0}^{i=N}(x_i - \mu_X)(b_i - \mu_B)}{\sqrt{\sum_{i=0}^{i=N}(x_i - \mu_X)^2 \sum_{k=0}^{k=N}(b_i - \mu_B)^2}}}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\color{magenta}\frac{\sum_{i=0}^{i=N}(x_i - \mu_X)(b_i - \mu_B)}{\sqrt{\sum_{i=0}^{i=N}(x_i - \mu_X)^2 \sum_{k=0}^{k=N}(b_i - \mu_B)^2}}}" width="300" height="200">
 
 For the equations above:
 - `B` is an array of transition library intensities, an element of this array is <code>b<sub>i</sub></code>
