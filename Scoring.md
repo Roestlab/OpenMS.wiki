@@ -19,13 +19,18 @@ Chromatographic scores are calculated the driver function [calculateChromatograp
 - Shape scores are based on the cross correlation (sliding dot product) of the intensity arrays of transitions in a peak group.
 - The OpenMS implementation of cross correaltion is performed by [calculateCrossCorrelation()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#a0f492ffdc1c1458843ac9c1f17e9f777) and can be summarized by the equation below.
 
-$$\displaystyle Z[d]=\sum_{i=0}^{i=N-1}x_i y_{i+d}$$
+<a href="https://render.githubusercontent.com/render/math?math={\displaystyleZ[d]=\sum_{i=0}^{i=N-1}x_i y_{i+d}}#gh-light-mode-only">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyleZ[d]=\sum_{i=0}^{i=N-1}x_i y_{i+d}}#gh-light-mode-only" width="200" height="100">
+</a>
+<a href="https://render.githubusercontent.com/render/math?math={\displaystyle\color{white}Z[d]=\color{white}\sum_{i=0}^{i=N-1}x_i y_{i+d}}#gh-dark-mode-only">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{white}Z[d]=\sum_{i=0}^{i=N-1}x_i y_{i%2Bd}}#gh-dark-mode-only" width="200" height="100">
+</a>
 
-- $Z$ is the correlation array, where the index of $Z$ represents the delay
-- $x$ and $y$ are intensity vectors
-- $d$ is the delay, this can be any value from `(-len(X), len(X))`
-- $N$ is the length of $x$ and $y$ 
-- if $y_i$ is out of the range of the array, then $y_i=0$
+- `Z` is the correlation array, where the index of $Z$ represents the delay
+- `x` and `y` are intensity vectors
+- `d` is the delay, this can be any value from `(-len(X), len(X))`
+- `N` is the length of $x$ and $y$ 
+- If <code>y<sub>i</sub></code> is out of the range of the array, then <code>y<sub>i</sub>=0</code>
 
 To compute the Cross Correlation Matrix ([initializeXCorrMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a2c0b24f61553201eccc1eccbae6fd381))
 1. For each transtion, normalize the intensity chromatogram ([standardize_data()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#aa755534eb4feae3d28ef3f5c065f97fc)).
