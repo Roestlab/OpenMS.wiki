@@ -38,8 +38,9 @@ To compute the Cross Correlation Matrix ([initializeXCorrMatrix()](https://abibu
 3. `VAR_XCORR_SHAPE_WEIGHTED` = Weighted mean (by library intensity) of all entries in the cross correlation matrix ([calcXcorrShapeWeightedScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a726693f7d985aaf8386eca784a72b5fe)).
 
 <img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}\sum_{i=0}^{i=N}\sum_{j=0}^{j=M}X_{i,j} L_i L_j}" width="200" height="100">
-    - `X` is an `N x M` matrix of cross correlations for all transitions
-    - `L` is the array of library intensities 
+
+- `X` is an `N x M` matrix of cross correlations for all transitions
+- `L` is the array of library intensities 
     
 #### Coelution Scores (`-use_coelution_score`)
 1. `VAR_XCORR_COELUTION` = Mean of all delays in cross correlation matrix + standard deviation of all delays ([calcXcorrCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7318a059862436d75501b17a048361c9)).
@@ -86,9 +87,9 @@ These scores are based on taking the mutual information score between pairs of t
     1. E.g. continuing example above `{O:1, 1:2, 2:0, 3:1}`, each of these entries is a "state"
 1. Take the mean of equation below for all states
 
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}log(\frac{\#JointStates\ \#SecondStates}{\#FirstStates})}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}log(\frac{\#JointStates\ \#SecondStates}{\#FirstStates})}}" width="200" height="100">
 
-4. Add $log(length_array)$ and divide by `log(2)`
+4. Add `log(length_array)` and divide by `log(2)`
 
 Similar to shape scores first we compute a matrix with all pairs of transitions and then derrive the scores from that matrix. 
 
@@ -133,7 +134,7 @@ These scores compare the intensity of the library transitions with the experimen
 [manhattanScoring()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath.html#a98920f3dc70b731b6b95d0abd070c34a)
 takes the manhattan distance between the library transition vector and the experimental transition vector. Both vectors are square-rooted and normalized before the distance is taken. This score can be described as the following equation:
 
-<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}\sum_{i=0}^{i=N}\left|\frac{\sqrt{b_i}}{\sum_{j=0}^{j=N}\sqrt{b_j}} - \frac{\sqrt{x_i}}{\sum_{k=0}^{k=N}\sqrt{x_k}}\right|}" width="200" height="100">
+<img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}\sum_{i=0}^{i=N}\left|\frac{\sqrt{b_i}}{\sum_{j=0}^{j=N}\sqrt{b_j}} - \frac{\sqrt{x_i}}{\sum_{k=0}^{k=N}\sqrt{x_k}}\right|}}" width="200" height="100">
 
 ##### 2. `VAR_LIBRARY_DOTPROD` 
 [dotprodScoring()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath.html#a479125b149c88231a4e3a97d6a8c0576)
@@ -150,21 +151,26 @@ takes the Acosine of the normalized dot product between the library and experime
 ##### 4. `VAR_LIBRARY_RMSD` 
 [NormalizedManhattanDist()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#a8fc575469b797b4344f1bef4b05fabb9)
 takes the normalized manhattan distance between the library and experimental intensity vectors. This score can be described by the following equation:
-$$\sqrt{\frac{1}{N}\sum{i=0}{i=N}\left|\frac{x_i}{\mu_x} - \frac{b_i}{\mu_l}\right|}$$
+
+<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}\sqrt{\frac{1}{N}\sum{i=0}{i=N}\left|\frac{x_i}{\mu_x} - \frac{b_i}{\mu_l}\right|}}" width="200" height="100">
+
 ##### 5. `VAR_LIBRARY_ROOTMEANSQUARE` 
 [RootMeanSquareDeviation()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath_1_1Scoring.html#a697d82073ca5cd299737fc6559528901)
 This score take the RMSD between the library and experimental intensity vectors. Can be described as:
-$$\sqrt{\frac{\sum_{i=0}^{i=N}(x_i b_i)^2}{N}}$$
+
+<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}\sqrt{\frac{\sum_{i=0}^{i=N}(x_i b_i)^2}{N}}}" width="200" height="100">
+
 ##### 6. `VAR_LIBRARY_CORR` 
 [cor_pearson()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/namespaceOpenSwath.html#ae9723e227cff096670229c72f6a2865e)
 takes the pearson correlation between the library and experimental intensity vectors. Can be described as:
-$$\frac{\sum_{i=0}^{i=N}(x_i - \mu_X)(b_i - \mu_B)}{\sqrt{\sum_{i=0}^{i=N}(x_i - \mu_X)^2 \sum_{k=0}^{k=N}(b_i - \mu_B)^2}}$$
+
+<img src="https://render.githubusercontent.com/render/math?math={\frac\color{magenta}\frac{\sum_{i=0}^{i=N}(x_i - \mu_X)(b_i - \mu_B)}{\sqrt{\sum_{i=0}^{i=N}(x_i - \mu_X)^2 \sum_{k=0}^{k=N}(b_i - \mu_B)^2}}}" width="200" height="100">
 
 For the equations above:
-- $B$ is an array of transition library intensities, an element of this array is $b_i$
-- $X$ is an array of experimental transition intensities, an element of this array is $x_i$
-- $N$ is the length of $L$ and $E$
-- $\mu$ is the mean of the array
+- `B` is an array of transition library intensities, an element of this array is <code>b<sub>i</sub></code>
+- `X` is an array of experimental transition intensities, an element of this array is <code>x<sub>i</sub><code>
+- `N` is the length of `L` and `E`
+- `\mu` is the mean of the array
 
 ### Retention Time Based Scores (`-use_rt_score`)
 - `RT_SCORE`= This score computes the absolute difference between the normalized experimental retention time and the library retention time ([calcRTScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#aea1fac4fd4e54dcc17bc7571556005c6)).
