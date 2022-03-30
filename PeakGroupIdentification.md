@@ -3,10 +3,10 @@
 Feature finding is performed by the [pickTransitionGroup()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#acce2a9f0fe8d27893f6a027a4598e8ba) method (invoked by [scoreAllChromatograms_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html#ad48238feb57bde92d9884ba148bb18c4)) which is found in the [MRMTransitionGroupPicker](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#details) module.
 
 
-## 2. Pick Peaks in each chromatogram
+## 1. Pick Peaks in each chromatogram
 Peak picking is performed by the [pickChromatogram](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a4b927f91c584b38a1b49c62385faa804)  function which takes a chromatogram as input and returns a smoothed version of the chromatogram as well as any peaks (defined by an apex and left and right bounds). found in the chromatogram. computes all peaks. This function is found in the [PeakPickerMRM](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#details) module. Peak picking is only performed for transitions labelled as `detecting`.
 
-#### A. Smooth Chromatogram
+### A. Smooth Chromatograms
 Smoothing is done directly in the [pickChromatogram]. The default is to smooth using SGolay.
  1. [SGolay](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SavitzkyGolayFilter.html#details) (using [filter(chromatogram)](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SavitzkyGolayFilter.html#a47d169c7b206df3b6f5ffbcb4577f036) ) - enabled using `-PeakPickerMRM::use_gauss false`
  1. [Gaussian](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1GaussFilter.html#details) (using [filter(chromatogram)](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1GaussFilterAlgorithm.html#adae57856832c2737c37eee4f7de94404)) - enabled by setting `PeakPickerMRM::use_gauss True`
@@ -14,7 +14,7 @@ Smoothing is done directly in the [pickChromatogram]. The default is to smooth u
      - If smoothing is done with crawdad, *all* peak picking is done with the [pickChromatogramCrawsdad_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4) function
  
 
-#### A. Find peak seeds (apex) in the chromatogram ([pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4))
+### B. Find peak seeds (apex) in the chromatogram ([pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4))
 Peak picking seeds is done using the [pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerHiRes.html#ab9e5a3023f260a53408528784745bd54) method in [PeakPickerHiRes](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerHiRes.html#details). Although this method also computes the peak boundaries, this output is not used by OpenSwath since OpenSwath has its own peak boundary detection methods discussed below. Thus, we will not discuss peak boundary detection here. 
 <br></br>
 A peak maximum is defined a point which:
@@ -32,7 +32,7 @@ Notes
 2. S/N cutoff is specified by `PeakPickerMRM:signal_to_noise`
 
 
-#### B. Compute Peak Boundaries ([pickChromatogram_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1))
+### C. Compute Peak Boundaries ([pickChromatogram_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1))
 1. It seems as though the peak boundaries from above are not saved just the peak maximum and the maximum intensities
 1. However above only the retention time is recorded, so use [findClosestPeak](__) in order to find the index of the maximum retention time.  
 
@@ -44,16 +44,16 @@ Notes
 1. Here record the index of the left_bound and the index of the right_bound
             
 
-#### C. Remove Overlapping Peaks  
+### D. Remove Overlapping Peaks  
 Overlaps are removed by the [removeOverlappingPeaks_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a32e45aa68f2b3679fc13d890879fc5a1) function (invoked by [pickChromatogram_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1)). Overlaps are only removed if `PeakPickerMRM::remove_overlapping_peaks` is `true`.
 
 Overlapping peaks are defined as the current peak left bounds is greater than the next peak's right bounds. If peaks are overlapping, adjust the borders so that they are not overlapping anymore. 
 
-#### D. Integrate Peaks
+### E. Integrate Peaks
 For each peak boundaries, sum the signals across intensity this is done in the [integratePeaks_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a860273e681e047abb09bf4c433b93cd0) method (invoked by [pickChromatogram_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1)).
 
 
-#### E. Save Peaks
+### F. Save Peaks
 For each peak in the chromatogram save the peak left boundary, peak right boundary and the integrated intensity.
 
 
@@ -74,7 +74,7 @@ Features will continue to be created as long as:
 3. Intensity / total XIC is grater than threshold (specified by `TransitionGroupPicker::??`)
     - do not really get this because intensity and total xic are then same?
 
-#### A. Determining the transition group boundaries ([recalculatePeakBorders_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a64c84285913dee03464ad801e53f4001)) 
+### A. Determining the transition group boundaries ([recalculatePeakBorders_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a64c84285913dee03464ad801e53f4001)) 
 Peak boundaries are recomputed using the [recalculatePeakBorders_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a64c84285913dee03464ad801e53f4001) function. This only occurs if `-TransitionGroupPicker::use_consensus` and `TransitionGroupPicker::recalculate_peaks` are set to `true`.
 
 The function proceeds as follows:
@@ -86,16 +86,16 @@ The function proceeds as follows:
 
 If the peak apex fell out of range during correction, set the apex at the center of the left and right  
 
-#### B. Remove Overlapping features 
+### B. Remove Overlapping features 
 If `TransitionGroupPicker::use_consensus` is `true` remove overlapping features using [remove_overlapping_features()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a5ce5987c655ea5a3bba8d24d7833d323). This method remvoes features which are between the left and right boundaries and determines the left and right boundaries. 
 <br>
 If `TransitionGroupPicker::use_consensus` is `false` determine the left and right boundaries using 
 [pickApex()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a4acbb9ac7b07052db5152499e487c63e). This method looks at each chromatogram, and chooses the chose the peak whose apex is closest to the consensus apex. If no peak is found in the chromatogram, use the consensus boundaries. 
 
-##### C. Compute Quality 
+### C. Compute Quality 
 If `TransitionGroupPicker::compute_peak_quality` is `true`, compute the peak quality using [computeQuality](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ac0c1751fb1ec417a811908518684cedb). If quality computing is enabled and below the `TransitionGroupPicker::minimal_quality` threshold, an empty feature is returned.
 
-##### D. Linear Resampling
+### D. Linear Resampling
 This step performs actually computes the feature. 
 Linear resampling of transition chromatograms is done using the [pickFragmentChromatograms()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ae1ecfe54a35f8d3ab3394d68a760a08c) method and linear resampling of precursor chromatograms is done using [pickPrecursorChromatograms()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ae3c48babfe33fc4a2c4051003b74e780). Both methods follow a similar workflow so a generalized workflow is discussed below. Before invoking the main methods [prepareMasterContainer_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a3ac9cdcfcbd15d9752516eb895bcd366) is called to initiate a specturm container that will store the features. 
 
@@ -138,7 +138,7 @@ Some peak group level data is computed as well including:
 *Note: for backwards compatibility 
 peak shape metrics are computed ([calculatePeakShapeMetrics](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakIntegrator.html#ab4e1107ad3f50e04a012e78c55c21979))*
 
-#### E. Write additional MRMFeature Metadata              
+### E. Write additional MRMFeature Metadata              
 This metadata is written out at the end of the [createMRMTransition](__) function. Metadata saved here includes:
 
 | MRMFeature Name | .osw Name | Description |
