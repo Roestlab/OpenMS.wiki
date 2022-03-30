@@ -1,9 +1,8 @@
-# Peak Group Identification
-
+# Introduction
 Feature finding is performed by the [pickTransitionGroup()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#acce2a9f0fe8d27893f6a027a4598e8ba) method (invoked by [scoreAllChromatograms_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html#ad48238feb57bde92d9884ba148bb18c4)) which is found in the [MRMTransitionGroupPicker](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#details) module.
 
 
-## 1. Pick Peaks in each chromatogram
+## 1. Pick Peaks in Each Chromatogram
 Peak picking is performed by the [pickChromatogram](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a4b927f91c584b38a1b49c62385faa804)  function which takes a chromatogram as input and returns a smoothed version of the chromatogram as well as any peaks (defined by an apex and left and right bounds). found in the chromatogram. computes all peaks. This function is found in the [PeakPickerMRM](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#details) module. Peak picking is only performed for transitions labelled as `detecting`.
 
 ### A. Smooth Chromatograms
@@ -57,7 +56,7 @@ For each peak boundaries, sum the signals across intensity this is done in the [
 For each peak in the chromatogram save the peak left boundary, peak right boundary and the integrated intensity.
 
 
-## 3. Determine the "Top" Peak
+## 2. Determine the "Top" Peak
 In order to prepare for the creation of an [MRMFeature](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureOpenMS.html#details) first the top peak in the transition group is determined. 
 The top peak can be determined in 2 ways, specified by the `-TransitionGroupPicker::boundary_selection_method` argument. The default is `largest`. The functions below are invoked by [pickTransitionGroup()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureOpenMS.html#details).
 
@@ -65,7 +64,7 @@ The top peak can be determined in 2 ways, specified by the `-TransitionGroupPick
 2. `widest` - Use the (transition, peak) combination with the widest chromatogram as the reference peak ([findWidestPeakIndices](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab05c2ea82ae05de82c0053abbd64f36f))
 
 
-## 4. Create MRM Feature ([createMRMFeature()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab75e2224efb77809a761cae2a3b5c011))
+## 3. Create MRM Feature ([createMRMFeature()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab75e2224efb77809a761cae2a3b5c011))
 This is done using the [createMRMFeature()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab75e2224efb77809a761cae2a3b5c011) method which takes in the transition_group, chromatograms and the (transition,peak) index of the "best" peak and returns an [MRMFeature](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureOpenMS.html#details). 
 
 Features will continue to be created as long as:
@@ -150,5 +149,5 @@ This metadata is written out at the end of the [createMRMTransition](__) functio
 |`total_mi` |  `FEATURE.??` | Total MI score of the feature |
 |`peak_apices_sum` | `FEATURE.??` | sum of all quantifying transition peak apices |
     
-## 5. Check for overlapping peaks
+## 4. Check for overlapping peaks
 This is done directly in the [pickTransitionGroup()] method. For each feature ensure that there are no "completly duplicate" transitions. If there are, discard them.
