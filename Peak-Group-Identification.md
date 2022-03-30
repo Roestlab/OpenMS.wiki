@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 Feature finding is performed by the [pickTransitionGroup()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#acce2a9f0fe8d27893f6a027a4598e8ba) method (invoked by [scoreAllChromatograms_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathWorkflow.html#ad48238feb57bde92d9884ba148bb18c4)) which is found in the [MRMTransitionGroupPicker](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#details) module.
 
 
