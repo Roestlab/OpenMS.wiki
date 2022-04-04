@@ -58,7 +58,7 @@ For each peak in the chromatogram save the peak left boundary, peak right bounda
 
 ## 2. Determine the "Top" Peak
 In order to prepare for the creation of an [MRMFeature](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureOpenMS.html#details) first the top peak in the transition group is determined. 
-The top peak can be determined in 2 ways, specified by the `-TransitionGroupPicker::boundary_selection_method` argument. The default is `largest`. The functions below are invoked by [pickTransitionGroup()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMFeatureOpenMS.html#details).
+The top peak can be determined in 2 ways, specified by the `-TransitionGroupPicker::boundary_selection_method` argument. The default is `largest`. The functions below are invoked by [pickTransitionGroup()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#acce2a9f0fe8d27893f6a027a4598e8ba).
 
 1. `largest` - Use the (transition, peak) combination with the highest intensity as the referecne peak [findLargestPeak()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#a045146dcd92bf478439b03c2f8d2a906) 
 2. `widest` - Use the (transition, peak) combination with the widest chromatogram as the reference peak ([findWidestPeakIndices](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMTransitionGroupPicker.html#ab05c2ea82ae05de82c0053abbd64f36f))
