@@ -1,10 +1,8 @@
-# Calibration
-
-## Introduction
+# Introduction
 OpenSwath calibrates the RT, m/z and IM values using a set of designated peptides (formerly called "iRT peptides"). The idea is to establish a mapping between the library values of these coordinates and the recorded values in the current run and compute a transformation function to map between the two. 
 Linear calibration is performed by the [performRTNormalization](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a7c5fa4af03dd8c3919b9972ddf9316ab) function (called by [performCalibration_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1TOPPOpenSwathBase.html#a9bcc5c67f25c721c51109d0a1914b145)). This function first calls [simpleExtractChromatograms_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a74d9c07c1b100fd01e045f3e57212197) to extract the iRT chromatograms and then calls [doDataNormalization_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a8b377c862a6a7dfa6f68d1db357fb7eb) to perform RT, m/z and IM calibration.
 
-## Chromatogram Extraction ([simpleExtractChromatograms_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a74d9c07c1b100fd01e045f3e57212197))
+# Chromatogram Extraction ([simpleExtractChromatograms_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a74d9c07c1b100fd01e045f3e57212197))
 [simpleExtractChromatograms_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a74d9c07c1b100fd01e045f3e57212197)) extracts chromatogrmas for iRT calibration. It uses similar methods as in the normal chromatogram extraction. Note that there are alternative methods for SONAR which are not discussed here. For more information on extraction please see [Chromatogram Extraction](__) page.
 1. Determine the SWATH which the transition is located in ([selectSwathTransitions](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathHelper.html#a9832edcb7af2ad8b0604c698f89955c9)).
     - **Note** This function is used for PASEF and PRM as well allowing for multiple windows to be associated with an iRT peptide? Later the best feature will be determined. 
@@ -15,7 +13,7 @@ Linear calibration is performed by the [performRTNormalization](https://abibuild
 
 After exiting the function the chromatogram can be written out if desired.
 
-## Calibration
+# Calibration
 Calibration is performed across the RT, m/z and IM axis. First RT calibration is performed using the [MRMRTNormalizer](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMRTNormalizer.html#details) module based on methods described in [this](https://pubmed.ncbi.nlm.nih.gov/22577012/) publication.
 RT calibration involves iteratively dropping outlier compounds untill a suitable regression (high R<sup>2</sup>) is computed. 
 
@@ -141,6 +139,6 @@ This function computes a regression for IM correction. The type of regression pe
 #### 9. Store RT transformation, using the selected model ([fitModel](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1TransformationDescription.html#a7703888e680ea25672baf4e831987ed3))
 
 
-## Non Linear Calibration
+# Non Linear Calibration
 If there is a non-linear iRT file present, then non-linear calibration is performed *after* linear calibration. 
 Non linear calibration uses the [simpleExtractChromatograms_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a74d9c07c1b100fd01e045f3e57212197) and [doDataNormalization_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1OpenSwathCalibrationWorkflow.html#a8b377c862a6a7dfa6f68d1db357fb7eb) discussed above. For non linear extraction `estimateBestPpetides` is *always* true and the `-rt_extraction_window` is set at 600.
