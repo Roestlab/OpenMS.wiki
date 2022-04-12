@@ -117,7 +117,7 @@ This function computes a regression for m/z correction. The workflow for this fu
 1. Replace the swath files with a transforming wrapper [SpectrumAcessQuadMZTransforming](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SpectrumAccessQuadMZTransforming.html#details)
     
 #### 8C. Perform IM calibration [correctIM()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SwathMapMassCorrection.html#a981664a48864f26bcc410a0c7b3ce0d6)
-This function computes a regression for IM correction. The type of regression performed is specified by the `???` parameter. Currently only linear regression is supported. is only performed if is controlled by the `Calibration:im_correction_function` parameter. This function is very similar to the [correctMZ()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMRTNormalizer.html#adb5ad1e06e590333f8ce69bf48c50d6a) function above. 
+This function computes a regression for IM correction. The type of regression performed is specified by the `-Calibration:im_correction_function` parameter. Currently only linear regression is supported. This function is very similar to the [correctMZ()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1MRMRTNormalizer.html#adb5ad1e06e590333f8ce69bf48c50d6a) function above. 
 
 1. For each transition group 
     1. fetch the best feature associated with the transtion group ([findBestFeature](??)) 
