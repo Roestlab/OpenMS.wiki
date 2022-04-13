@@ -112,15 +112,15 @@ Similar to coelution and shape scores there are 3 different types of MI MS1 scor
 
 #### 1. Precursor  - Between MS1 Isotopes
 Matrix is computed between all pairs of MS1 isotopes ([initializeMIPrecursorMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a1f8b7679adef935f1714df1786b85cbc)).
-2. `VAR_MI_SCORE` = Mean of all entries in cross correlation matrix ([calcMIPrecursorScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9b82ab79750c017c6302691dba9342a3)).
+- `VAR_MI_SCORE` = Mean of all entries in cross correlation matrix ([calcMIPrecursorScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9b82ab79750c017c6302691dba9342a3)).
 
 #### 2. Contrast - MS1 Isotopes Against Transitions 
 Matrix is computed such that each row representing an MS1 isotope and each column representing a transition ([initializeMIPrecursorContrastMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ac2bda700c7638c5387054d00cbe7bcf9)).
-`VAR_MI_CONTRAST_SCORE` = Mean of all entries in cross correlation matrix [calcMIPrecursorContrastScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a2584d3d625d266ef3b60b7955dd16267)
+- `VAR_MI_CONTRAST_SCORE` = Mean of all entries in cross correlation matrix [calcMIPrecursorContrastScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a2584d3d625d266ef3b60b7955dd16267)
     
 #### 3. Combined - All vs All
 Matrix contains scores from all possible pairs of transitions and MS1 isotopes. Transitions and MS1 isotopes make up both rows and columns ([initializeMIPrecursorCombinedMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#aeb59d6ba0724780dd0ff32249c87e2b9)).
-`VAR_MI_COMBINED_SCORE` = Mean of all entries in cross correlation matrix ([calcMIPrecursorCombinedScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a08fe0710d921af4b5817b395a1a01946)).
+- `VAR_MI_COMBINED_SCORE` = Mean of all entries in cross correlation matrix ([calcMIPrecursorCombinedScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a08fe0710d921af4b5817b395a1a01946)).
  
 
 ## 2. Library Scores
