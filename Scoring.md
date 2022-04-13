@@ -273,6 +273,7 @@ First we have to fetch the IM intensity array.
     - *Note: This is a different function signature from retention time cross correlation matrix however still computes the cross correlation in similar manner*
     
 `VAR_IM_XCORR_SHAPE` = Mean of all entries in cross correlation matrix [calcXcorrShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#aaebb8c2ee1463d0b8046feee3eef9b86)
+<br>
 `VAR_IM_XCORR_COELUTION` = Mean of all delays in cross correlation matrix + standard deviation of all delays  [calcXcorrCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7318a059862436d75501b17a048361c9)
 
 ### MS1 Ion Mobility Scores (`-use_im_scores`)
