@@ -63,14 +63,14 @@ Here, the cross correlation contrast matrix is computed such that each row repre
 
 Scores include:
 1. `VAR_XCORR_SHAPE_CONTRAST` = Mean of all entries in cross correlation matrix ([calcXcorrPrecursorContrastShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)).
-1. `VAR_XCORR_COELUTION` = Mean of all delays + standard deviation of all delays ([calcXcorrPrecursorContrastCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)).
+1. `VAR_XCORR_COELUTION_CONTRAST` = Mean of all delays + standard deviation of all delays ([calcXcorrPrecursorContrastCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)).
     
 #### 3. Combined - All vs All 
 In this matrix, MS1 isotopes and transitions make up both rows and columns ([initializeXCorrPrecursorCombinedMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a3e507ceec52dbc555710a1f96acd33a7)).
 
 Scores include:
-1. `VAR_XCORR_SHAPE_CONTRAST` = Mean of all entries in cross correlation matrix ([calcXcorrPrecursorCombinedShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ab1f4c2d2dfac7cc8af0e30e3282baf93)).
-2. `VAR_XCORR_COELUTION` = Mean of all delays + standard deviation all delays ([calcXcorrPrecursorCombinedCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7d44c7281a21731a875cb4c80eca376d)).  
+1. `VAR_XCORR_SHAPE_COMBINED` = Mean of all entries in cross correlation matrix ([calcXcorrPrecursorCombinedShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ab1f4c2d2dfac7cc8af0e30e3282baf93)).
+2. `VAR_XCORR_COELUTION_COMBINED` = Mean of all delays + standard deviation all delays ([calcXcorrPrecursorCombinedCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7d44c7281a21731a875cb4c80eca376d)).  
 
 ### Number of Peaks Score (`-use_nr_peaks_score`)
 `NR_PEAKS` = Number of transition level features in the peak group
