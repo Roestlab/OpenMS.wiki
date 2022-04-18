@@ -63,14 +63,14 @@ Here, the cross correlation contrast matrix is computed such that each row repre
 
 Scores include:
 1. `VAR_XCORR_SHAPE_CONTRAST` = Mean of all entries in cross correlation matrix ([calcXcorrPrecursorContrastShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)).
-1. `VAR_XCORR_COELUTION` = Mean of all delays + standard deviation of all delays ([calcXcorrPrecursorContrastCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)).
+1. `VAR_XCORR_COELUTION_CONTRAST` = Mean of all delays + standard deviation of all delays ([calcXcorrPrecursorContrastCoelutionScore](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9edacb237a775bffe6a92a65b9750a68)).
     
 #### 3. Combined - All vs All 
 In this matrix, MS1 isotopes and transitions make up both rows and columns ([initializeXCorrPrecursorCombinedMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a3e507ceec52dbc555710a1f96acd33a7)).
 
 Scores include:
-1. `VAR_XCORR_SHAPE_CONTRAST` = Mean of all entries in cross correlation matrix ([calcXcorrPrecursorCombinedShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ab1f4c2d2dfac7cc8af0e30e3282baf93)).
-2. `VAR_XCORR_COELUTION` = Mean of all delays + standard deviation all delays ([calcXcorrPrecursorCombinedCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7d44c7281a21731a875cb4c80eca376d)).  
+1. `VAR_XCORR_SHAPE_COMBINED` = Mean of all entries in cross correlation matrix ([calcXcorrPrecursorCombinedShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ab1f4c2d2dfac7cc8af0e30e3282baf93)).
+2. `VAR_XCORR_COELUTION_COMBINED` = Mean of all delays + standard deviation all delays ([calcXcorrPrecursorCombinedCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7d44c7281a21731a875cb4c80eca376d)).  
 
 ### Number of Peaks Score (`-use_nr_peaks_score`)
 `NR_PEAKS` = Number of transition level features in the peak group
@@ -112,15 +112,15 @@ Similar to coelution and shape scores there are 3 different types of MI MS1 scor
 
 #### 1. Precursor  - Between MS1 Isotopes
 Matrix is computed between all pairs of MS1 isotopes ([initializeMIPrecursorMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a1f8b7679adef935f1714df1786b85cbc)).
-2. `VAR_MI_SCORE` = Mean of all entries in cross correlation matrix ([calcMIPrecursorScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9b82ab79750c017c6302691dba9342a3)).
+- `VAR_MI_SCORE` = Mean of all entries in MI matrix ([calcMIPrecursorScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a9b82ab79750c017c6302691dba9342a3)).
 
 #### 2. Contrast - MS1 Isotopes Against Transitions 
 Matrix is computed such that each row representing an MS1 isotope and each column representing a transition ([initializeMIPrecursorContrastMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#ac2bda700c7638c5387054d00cbe7bcf9)).
-`VAR_MI_CONTRAST_SCORE` = Mean of all entries in cross correlation matrix [calcMIPrecursorContrastScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a2584d3d625d266ef3b60b7955dd16267)
+- `VAR_MI_CONTRAST_SCORE` = Mean of all entries in MI matrix [calcMIPrecursorContrastScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a2584d3d625d266ef3b60b7955dd16267)
     
 #### 3. Combined - All vs All
 Matrix contains scores from all possible pairs of transitions and MS1 isotopes. Transitions and MS1 isotopes make up both rows and columns ([initializeMIPrecursorCombinedMatrix()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#aeb59d6ba0724780dd0ff32249c87e2b9)).
-`VAR_MI_COMBINED_SCORE` = Mean of all entries in cross correlation matrix ([calcMIPrecursorCombinedScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a08fe0710d921af4b5817b395a1a01946)).
+- `VAR_MI_COMBINED_SCORE` = Mean of all entries in MI matrix ([calcMIPrecursorCombinedScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a08fe0710d921af4b5817b395a1a01946)).
  
 
 ## 2. Library Scores
@@ -273,6 +273,7 @@ First we have to fetch the IM intensity array.
     - *Note: This is a different function signature from retention time cross correlation matrix however still computes the cross correlation in similar manner*
     
 `VAR_IM_XCORR_SHAPE` = Mean of all entries in cross correlation matrix [calcXcorrShapeScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#aaebb8c2ee1463d0b8046feee3eef9b86)
+<br>
 `VAR_IM_XCORR_COELUTION` = Mean of all delays in cross correlation matrix + standard deviation of all delays  [calcXcorrCoelutionScore()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenSwath_1_1MRMScoring.html#a7318a059862436d75501b17a048361c9)
 
 ### MS1 Ion Mobility Scores (`-use_im_scores`)
