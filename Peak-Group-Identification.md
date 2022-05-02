@@ -10,7 +10,7 @@ Smoothing is done directly in the [pickChromatogram](https://abibuilder.informat
  1. [SGolay](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SavitzkyGolayFilter.html#details) (using [filter(chromatogram)](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SavitzkyGolayFilter.html#a47d169c7b206df3b6f5ffbcb4577f036) ) - enabled using `-PeakPickerMRM::use_gauss false`
  1. [Gaussian](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1GaussFilter.html#details) (using [filter(chromatogram)](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1GaussFilterAlgorithm.html#adae57856832c2737c37eee4f7de94404)) - enabled by setting `PeakPickerMRM::use_gauss True`
  1. Crawdad - enabled by setting `-PeakPickerMRM::method` to `crawdad`
-     - If smoothing is done with crawdad, *all* peak picking is done with the [pickChromatogramCrawsdad_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4) function
+     - If smoothing is done with crawdad, *all* peak picking is done with the [pickChromatogramCrawdad_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4) function
  
 
 ### B. Find peak seeds (apex) in the chromatogram ([pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4))
