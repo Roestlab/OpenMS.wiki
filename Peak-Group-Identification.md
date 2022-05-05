@@ -5,7 +5,23 @@ Feature finding is performed by the [pickTransitionGroup()](https://abibuilder.i
 ## 1. Pick Peaks in Each Chromatogram
 Peak picking is performed by the [pickChromatogram](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a4b927f91c584b38a1b49c62385faa804) function which takes a chromatogram as input and returns a smoothed version of the chromatogram as well as any peaks (defined by an apex and left and right bounds). found in the chromatogram. computes all peaks. This function is found in the [PeakPickerMRM](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#details) module. Peak picking is only performed for transitions labelled as `detecting`.
 
-### A. Smooth Chromatograms
+
+### A. Estimate S/N ratio for each datapoint using the median 
+The `S/N ratio` represents the ratio between the target intensity and the background noise. In this case, S/N is computed for each point by using the point's intensity as its signal and dividing this by the estimated noise, which is computed using a median histogram apporach. 
+If the `signal_to_noise` parameter is set > 0, then a [SignalToNoiseEstimatorMedian\<MSChromatogram\>](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SignalToNoiseEstimatorMedian.html#details) S/N will be computed using the [computeSTN_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SignalToNoiseEstimatorMedian.html#ab59b399c80a3702b5e9ab344f1b0c013) which computes S/N using a sliding window approach.  
+1. Compute the `max_intensity`. Any intensities above the `max_intensity` will be added to the last histogram bin. This depends on the mode set.
+    1. `AUTOMAXBYSTDEV` (default) 
+        1. Guassian Estimator on raw data
+        1. `max_intensity` = `mean` + `sqrt(variance` + `auto_max_stdev_Factor_`
+    2. `AUTOMAXBYPERCENT` = `max_intensity` is the intensity at a certain percentile
+    3. `MANUAL` = `max_intensity` is set manually
+1. For each datapoint in the chromatogram 
+    1. Collect a range of data points around it (dependent on `win_len`). 
+    1. Noise = median of the intensities in the current window OR `noise_for_empty_window` if there is not a sufficient number of points in the window `< min_required_elements`
+    1. Divide target's intensity by the computed noise
+    
+
+### B. Smooth Chromatograms
 Smoothing is done directly in the [pickChromatogram](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a4b927f91c584b38a1b49c62385faa804). The default is to smooth using SGolay.
  1. [SGolay](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SavitzkyGolayFilter.html#details) (using [filter(chromatogram)](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1SavitzkyGolayFilter.html#a47d169c7b206df3b6f5ffbcb4577f036) ) - enabled using `-PeakPickerMRM::use_gauss false`
  1. [Gaussian](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1GaussFilter.html#details) (using [filter(chromatogram)](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1GaussFilterAlgorithm.html#adae57856832c2737c37eee4f7de94404)) - enabled by setting `PeakPickerMRM::use_gauss True`
@@ -13,7 +29,7 @@ Smoothing is done directly in the [pickChromatogram](https://abibuilder.informat
      - If smoothing is done with crawdad, *all* peak picking is done with the [pickChromatogramCrawdad_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4) function
  
 
-### B. Find peak seeds (apex) in the chromatogram ([pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4))
+### C. Find peak seeds (apex) in the chromatogram ([pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a929c9b63f674974a1a0ba7e2927c1bd4))
 Peak picking seeds is done using the [pick_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerHiRes.html#ab9e5a3023f260a53408528784745bd54) method in [PeakPickerHiRes](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerHiRes.html#details). Although this method also computes the peak boundaries, this output is not used by OpenSwath since OpenSwath has its own peak boundary detection methods discussed below. Thus, we will not discuss peak boundary detection here. 
 <br></br>
 A peak maximum is defined a point which:
@@ -31,7 +47,7 @@ Notes
 2. S/N cutoff is specified by `PeakPickerMRM:signal_to_noise`
 
 
-### C. Compute Peak Boundaries ([pickChromatogram_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1))
+### D. Compute Peak Boundaries ([pickChromatogram_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1))
 1. It seems as though the peak boundaries from above are not saved just the peak maximum and the maximum intensities
 1. However above only the retention time is recorded, so use [findClosestPeak](__) in order to find the index of the maximum retention time.  
 
@@ -43,16 +59,16 @@ Notes
 1. Here record the index of the left_bound and the index of the right_bound
             
 
-### D. Remove Overlapping Peaks  
+### E. Remove Overlapping Peaks  
 Overlaps are removed by the [removeOverlappingPeaks_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a32e45aa68f2b3679fc13d890879fc5a1) function (invoked by [pickChromatogram_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1)). Overlaps are only removed if `PeakPickerMRM::remove_overlapping_peaks` is `true`.
 
 Overlapping peaks are defined as the current peak left bounds is greater than the next peak's right bounds. If peaks are overlapping, adjust the borders so that they are not overlapping anymore. 
 
-### E. Integrate Peaks
+### F. Integrate Peaks
 For each peak boundaries, sum the signals across intensity this is done in the [integratePeaks_](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a860273e681e047abb09bf4c433b93cd0) method (invoked by [pickChromatogram_()](https://abibuilder.informatik.uni-tuebingen.de/archive/openms/Documentation/nightly/html/classOpenMS_1_1PeakPickerMRM.html#a8b769921021505a535e2c7f3b95ea5b1)).
 
 
-### F. Save Peaks
+### G. Save Peaks
 For each peak in the chromatogram save the peak left boundary, peak right boundary and the integrated intensity.
 
 
