@@ -111,7 +111,7 @@ This chart provides some basic information on scores. Please refer to the [[Scor
     <td>VAR_LIBRARY_SANGLE</td>
     <td>2</td>
     <td>Acosine of the normalized dot product between the library transition intensity vector and the experimental transition intensity vector</td>
-    <td>(0, inf)</td>
+    <td>(0,pi/2 (~1.57)</td>
     <td>0</td>
   </tr>
   <tr>
