@@ -132,7 +132,7 @@ Linear resampling of transition chromatograms is done using the [pickFragmentChr
     1. `TransitionGroupPicker::background_subtraction` can be:
         1. `none` (default) - No background subtraction is performed
         2. `original`
-             <br></br><img src="https://render.githubusercontent.com/render/math?math={\displaystyle\color{magenta}\frac{i_Li_R}{2}*N}">
+             $$ \frac{i_Li_R}{2}*N $$
             1. Where
                 1. <code>i<sub>L</sub></code> is the intensity at left bounds
                 2. <code>i<sub>R</sub></code> is the intensity of the right bounds
